@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-10-12",
+  "updatedAt": "2026-10-22",
   "events": [
     {
       "id": "rakuten-marathon-2026-09-19",
@@ -49,6 +49,17 @@
       "shortName": "楽天マラソン",
       "startDate": "2026-10-14",
       "endDate": "2026-10-17",
+      "startTime": "20:00",
+      "endTime": "09:59",
+      "sourceUrl": "https://event.rakuten.co.jp/campaign/point-up/marathon/"
+    },
+    {
+      "id": "rakuten-marathon-2026-10-24",
+      "category": "rakuten",
+      "name": "楽天お買い物マラソン",
+      "shortName": "楽天マラソン",
+      "startDate": "2026-10-24",
+      "endDate": "2026-10-27",
       "startTime": "20:00",
       "endTime": "09:59",
       "sourceUrl": "https://event.rakuten.co.jp/campaign/point-up/marathon/"
