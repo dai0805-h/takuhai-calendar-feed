@@ -6,7 +6,27 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
-SOURCE = "https://event.rakuten.co.jp/campaign/point-up/marathon/"
+# 楽天の大型セール。ページの「ポイントアップ期間」から開催日時を読み取る。
+SOURCES = [
+    {
+        "key": "marathon",
+        "url": "https://event.rakuten.co.jp/campaign/point-up/marathon/",
+        "name": "楽天お買い物マラソン",
+        "shortName": "楽天マラソン",
+    },
+    {
+        "key": "blackfriday",
+        "url": "https://event.rakuten.co.jp/campaign/point-up/blackfriday/",
+        "name": "楽天ブラックフライデー",
+        "shortName": "ブラックフライデー",
+    },
+    {
+        "key": "supersale",
+        "url": "https://event.rakuten.co.jp/campaign/supersale/",
+        "name": "楽天スーパーSALE",
+        "shortName": "楽天SALE",
+    },
+]
 FILE = Path("calendar-events.json")
 
 
@@ -29,9 +49,9 @@ class PageText(HTMLParser):
             self.parts.append(data)
 
 
-def collect_rakuten():
+def collect_rakuten(source):
     request = Request(
-        SOURCE,
+        source["url"],
         headers={"User-Agent": "Mozilla/5.0"}
     )
 
@@ -82,15 +102,15 @@ def collect_rakuten():
 
         start_date = start.date().isoformat()
         return {
-            "id": f"rakuten-marathon-{start_date}",
+            "id": f"rakuten-{source['key']}-{start_date}",
             "category": "rakuten",
-            "name": "楽天お買い物マラソン",
-            "shortName": "楽天マラソン",
+            "name": source["name"],
+            "shortName": source["shortName"],
             "startDate": start_date,
             "endDate": end.date().isoformat(),
             "startTime": start.strftime("%H:%M"),
             "endTime": end.strftime("%H:%M"),
-            "sourceUrl": SOURCE,
+            "sourceUrl": source["url"],
         }
 
     return None
@@ -99,21 +119,32 @@ def collect_rakuten():
 def main():
     data = json.loads(FILE.read_text(encoding="utf-8"))
     events = data["events"]
+    known_ids = {existing.get("id") for existing in events}
+    added = []
 
-    event = collect_rakuten()
+    for source in SOURCES:
+        try:
+            event = collect_rakuten(source)
+        except Exception as error:  # 1つの取得失敗で他のセールを止めない
+            print(f"{source['name']}: 取得に失敗しました（{error}）。既存データを維持します。")
+            continue
 
-    if event is None:
-        print("開催日時を確認できませんでした。既存データを維持します。")
+        if event is None:
+            print(f"{source['name']}: 開催日時を確認できませんでした。既存データを維持します。")
+            continue
+
+        if event["id"] in known_ids:
+            print(f"{source['name']}: 登録済みのイベントです。変更なし。")
+            continue
+
+        events.append(event)
+        known_ids.add(event["id"])
+        added.append(event)
+
+    if not added:
         return
 
-    for existing in events:
-        if existing.get("id") == event["id"]:
-            print("登録済みのイベントです。変更なし。")
-            return
-
-    events.append(event)
-    events.sort(key=lambda item: item["startDate"])
-
+    events.sort(key=lambda item: (item["startDate"], item["id"]))
     data["updatedAt"] = date.today().isoformat()
 
     FILE.write_text(
@@ -121,7 +152,8 @@ def main():
         encoding="utf-8"
     )
 
-    print("追加しました:", event["name"], event["startDate"])
+    for event in added:
+        print("追加しました:", event["name"], event["startDate"])
 
 
 if __name__ == "__main__":

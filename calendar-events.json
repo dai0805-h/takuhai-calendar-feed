@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-02",
+  "updatedAt": "2026-11-20",
   "events": [
     {
       "id": "rakuten-marathon-2026-09-19",
@@ -74,6 +74,17 @@
       "startTime": "20:00",
       "endTime": "01:59",
       "sourceUrl": "https://event.rakuten.co.jp/campaign/point-up/marathon/"
+    },
+    {
+      "id": "rakuten-blackfriday-2026-11-19",
+      "category": "rakuten",
+      "name": "楽天ブラックフライデー",
+      "shortName": "ブラックフライデー",
+      "startDate": "2026-11-19",
+      "endDate": "2026-11-25",
+      "startTime": "20:00",
+      "endTime": "01:59",
+      "sourceUrl": "https://event.rakuten.co.jp/campaign/point-up/blackfriday/"
     }
   ],
   "cancelledIds": []
