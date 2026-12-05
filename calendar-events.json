@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-05",
   "events": [
     {
       "id": "rakuten-marathon-2026-09-19",
@@ -85,6 +85,17 @@
       "startTime": "20:00",
       "endTime": "01:59",
       "sourceUrl": "https://event.rakuten.co.jp/campaign/point-up/blackfriday/"
+    },
+    {
+      "id": "rakuten-supersale-2026-12-03",
+      "category": "rakuten",
+      "name": "楽天スーパーSALE",
+      "shortName": "楽天SALE",
+      "startDate": "2026-12-03",
+      "endDate": "2026-12-11",
+      "startTime": "20:00",
+      "endTime": "01:59",
+      "sourceUrl": "https://event.rakuten.co.jp/campaign/supersale/"
     },
     {
       "id": "rakuten-supersale-2026-12-04",
